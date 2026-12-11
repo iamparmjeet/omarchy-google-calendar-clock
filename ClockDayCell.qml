@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // One cell of the month grid: day number, selection/today chrome, up to four
@@ -23,7 +24,7 @@ Rectangle {
     ? Qt.rgba(cell.foreground.r, cell.foreground.g, cell.foreground.b, 0.08)
     : "transparent"
   border.width: day.today ? Style.spacing.hairline : 0
-  border.color: Style.normalBorderFor(cell.foreground, Color.accent)
+  border.color: Style.normalBorderFor(cell.foreground, Commons.Color.accent)
 
   Text {
     anchors.centerIn: parent
@@ -45,7 +46,7 @@ Rectangle {
       model: cell.cellEvents.slice(0, 4)
       Rectangle { required property var modelData; width: Style.space(5); height: Style.space(5); radius: width / 2; color: cell.dotColor(modelData) }
     }
-    Rectangle { visible: cell.hasTasks; width: Style.space(5); height: Style.space(5); radius: width / 2; color: Color.accent }
+    Rectangle { visible: cell.hasTasks; width: Style.space(5); height: Style.space(5); radius: width / 2; color: Commons.Color.accent }
   }
 
   MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: cell.chosen(cell.day.key) }

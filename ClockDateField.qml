@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -54,7 +55,7 @@ Column {
     color: Qt.rgba(field.foreground.r, field.foreground.g, field.foreground.b, mouse.containsMouse || field.expanded ? 0.10 : 0.05)
     border.width: Style.spacing.hairline
     border.color: field.expanded
-      ? Style.selectedBorderFor(field.foreground, Color.accent)
+      ? Style.selectedBorderFor(field.foreground, Commons.Color.accent)
       : Qt.rgba(field.foreground.r, field.foreground.g, field.foreground.b, 0.14)
 
     Row {
@@ -160,14 +161,14 @@ Column {
               width: gridCol.width / 7
               height: Style.space(22)
               radius: Style.cornerRadius
-              color: isChosen ? Style.selectedFillFor(field.foreground, Color.accent) : "transparent"
+              color: isChosen ? Style.selectedFillFor(field.foreground, Commons.Color.accent) : "transparent"
               border.width: (!isChosen && isToday) ? Style.spacing.hairline : 0
               border.color: Qt.rgba(field.foreground.r, field.foreground.g, field.foreground.b, 0.35)
               opacity: disabled ? 0.3 : (modelData.inMonth ? 1 : 0.45)
               Text {
                 anchors.centerIn: parent
                 text: Model.dayNum(modelData.key)
-                color: isChosen ? Style.selectedStateColor(field.foreground, Color.accent) : field.foreground
+                color: isChosen ? Style.selectedStateColor(field.foreground, Commons.Color.accent) : field.foreground
                 font.family: field.fontFamily
                 font.pixelSize: Style.font.caption
                 font.bold: isChosen || isToday

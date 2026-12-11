@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -108,7 +109,7 @@ Column {
       PanelActionButton {
         iconText: "󰩹"; tooltipText: "Delete"
         foreground: detail.foreground; fontFamily: detail.fontFamily
-        hoverColor: Color.urgent
+        hoverColor: Commons.Color.urgent
         onClicked: detail.deleteRequested(detail.ev)
       }
       PanelActionButton {
