@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -34,12 +35,12 @@ Rectangle {
       anchors.verticalCenter: parent.verticalCenter
       iconText: row.done ? "󰄳" : "󰄰"
       tooltipText: row.done ? "Mark open [ ]" : "Complete [x]"
-      foreground: row.done ? Qt.darker(row.foreground, 1.4) : Style.selectedStateColor(row.foreground, Color.accent)
+      foreground: row.done ? Qt.darker(row.foreground, 1.4) : Style.selectedStateColor(row.foreground, Commons.Color.accent)
       fontFamily: row.fontFamily
       onClicked: row.toggled(row.task)
     }
 
-    Text { anchors.verticalCenter: parent.verticalCenter; text: row.done ? "[x]" : "[ ]"; color: row.done ? Qt.darker(row.foreground, 1.6) : Style.selectedStateColor(row.foreground, Color.accent); font.family: row.fontFamily; font.pixelSize: Style.font.caption; font.bold: true }
+    Text { anchors.verticalCenter: parent.verticalCenter; text: row.done ? "[x]" : "[ ]"; color: row.done ? Qt.darker(row.foreground, 1.6) : Style.selectedStateColor(row.foreground, Commons.Color.accent); font.family: row.fontFamily; font.pixelSize: Style.font.caption; font.bold: true }
 
     Text { anchors.verticalCenter: parent.verticalCenter; width: Math.max(0, parent.width - 120); text: row.task.title; textFormat: Text.PlainText; color: row.done ? Qt.darker(row.foreground, 1.6) : row.foreground; font.family: row.fontFamily; font.pixelSize: Style.font.bodySmall; elide: Text.ElideRight; font.strikeout: row.done }
 
@@ -51,7 +52,7 @@ Rectangle {
       anchors.verticalCenter: parent.verticalCenter
       iconText: row.confirmingDelete ? "?" : "󰆴"
       tooltipText: row.confirmingDelete ? "Click again to permanently delete" : "Delete task"
-      hoverColor: Color.urgent
+      hoverColor: Commons.Color.urgent
       foreground: row.foreground
       fontFamily: row.fontFamily
       onClicked: {

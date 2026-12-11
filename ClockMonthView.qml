@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -58,8 +59,8 @@ Column {
         spacing: view.cellSpacing
         Rectangle {
           width: view.weekColumnWidth; height: Style.space(16); radius: Style.cornerRadius
-          color: weekStartMouse.containsMouse ? Style.hoverFillFor(view.foreground, Color.accent) : "transparent"
-          Text { anchors.centerIn: parent; text: "W"; color: weekStartMouse.containsMouse ? Style.hoverStateColor(view.foreground, Color.accent) : Qt.darker(view.foreground, 1.9); font.family: view.fontFamily; font.pixelSize: Style.font.caption; font.letterSpacing: 1; font.bold: true }
+          color: weekStartMouse.containsMouse ? Style.hoverFillFor(view.foreground, Commons.Color.accent) : "transparent"
+          Text { anchors.centerIn: parent; text: "W"; color: weekStartMouse.containsMouse ? Style.hoverStateColor(view.foreground, Commons.Color.accent) : Qt.darker(view.foreground, 1.9); font.family: view.fontFamily; font.pixelSize: Style.font.caption; font.letterSpacing: 1; font.bold: true }
           MouseArea { id: weekStartMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: view.toggleWeekStartRequested() }
           PanelToolTip { visible: weekStartMouse.containsMouse; text: "Start weeks on " + view.nextWeekStartLabel; fontFamily: view.fontFamily }
         }

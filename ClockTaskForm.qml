@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // NEW TASK form card. Owns its fields; emits submitted(title, due) and lets
@@ -72,7 +73,7 @@ Column {
           Button { id: addButton; text: "Add"; foreground: form.foreground; fontFamily: form.fontFamily; onClicked: form.commit() }
         }
       }
-      Text { visible: form.errorText !== ""; width: parent.width; text: form.errorText; textFormat: Text.PlainText; color: Color.urgent; font.family: form.fontFamily; font.pixelSize: Style.font.caption; wrapMode: Text.WordWrap; elide: Text.ElideRight }
+      Text { visible: form.errorText !== ""; width: parent.width; text: form.errorText; textFormat: Text.PlainText; color: Commons.Color.urgent; font.family: form.fontFamily; font.pixelSize: Style.font.caption; wrapMode: Text.WordWrap; elide: Text.ElideRight }
     }
   }
 }

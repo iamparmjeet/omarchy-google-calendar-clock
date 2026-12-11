@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -84,7 +85,7 @@ Panel {
   readonly property var weeks: Model.monthGrid(viewYear, viewMonth, weekStart, todayKey)
   readonly property var weekKeys: Model.weekKeysFor(root.selectedKey || root.todayKey, root.weekStart)
 
-  readonly property color contentForeground: bar ? bar.foreground : Color.foreground
+  readonly property color contentForeground: bar ? bar.foreground : Commons.Color.foreground
   readonly property string contentFontFamily: bar ? bar.fontFamily : Style.font.family
 
   // ---- navigation / selection
@@ -293,7 +294,7 @@ Panel {
 
   function dotColor(ev) {
     var c = Model.calendarColor(root.state.calendars, ev.calendarId)
-    return c !== "" ? c : Style.selectedStateColor(root.contentForeground, Color.accent)
+    return c !== "" ? c : Style.selectedStateColor(root.contentForeground, Commons.Color.accent)
   }
   // Event links are organizer-controlled data (a shared calendar's
   // conferenceData can carry arbitrary entry-point URIs), so only known-safe
@@ -419,7 +420,7 @@ Panel {
               Text {
                 anchors.baseline: heroDate.baseline
                 text: "󰃭"
-                color: heroMouse.containsMouse ? Style.hoverStateColor(root.contentForeground, Color.accent) : root.contentForeground
+                color: heroMouse.containsMouse ? Style.hoverStateColor(root.contentForeground, Commons.Color.accent) : root.contentForeground
                 font.family: root.contentFontFamily
                 font.pixelSize: 48
               }
@@ -427,7 +428,7 @@ Panel {
                 id: heroDate
                 anchors.verticalCenter: parent.verticalCenter
                 text: Qt.formatDate(root.today, "MMMM d")
-                color: heroMouse.containsMouse ? Style.hoverStateColor(root.contentForeground, Color.accent) : root.contentForeground
+                color: heroMouse.containsMouse ? Style.hoverStateColor(root.contentForeground, Commons.Color.accent) : root.contentForeground
                 font.family: root.contentFontFamily
                 font.pixelSize: 52
                 font.bold: true
@@ -469,7 +470,7 @@ Panel {
               Text { id: yearPercent; visible: !root.editingLife; anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter; text: root.yearDonePercent + "%"; color: root.contentForeground; font.family: root.contentFontFamily; font.pixelSize: Style.font.bodySmall }
               Rectangle {
                 id: yearTrack; visible: !root.editingLife; anchors.left: yearLabel.right; anchors.right: yearPercent.left; anchors.leftMargin: Style.space(12); anchors.rightMargin: Style.space(12); anchors.verticalCenter: parent.verticalCenter; height: Style.space(6); radius: Style.cornerRadius > 0 ? height / 2 : 0; color: Qt.rgba(root.contentForeground.r, root.contentForeground.g, root.contentForeground.b, 0.12)
-                Rectangle { width: Math.round(parent.width * root.yearDone); height: parent.height; radius: parent.radius; color: Style.selectedStateColor(root.contentForeground, Color.accent); Behavior on width { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } }
+                Rectangle { width: Math.round(parent.width * root.yearDone); height: parent.height; radius: parent.radius; color: Style.selectedStateColor(root.contentForeground, Commons.Color.accent); Behavior on width { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } }
               }
             }
           }
@@ -487,7 +488,7 @@ Panel {
               Text { id: lifeLabel; anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter; text: "LIFE"; color: Qt.darker(root.contentForeground, 1.5); font.family: root.contentFontFamily; font.pixelSize: Style.font.bodySmall; font.letterSpacing: 1 }
               Text { id: lifePercent; anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter; text: root.lifeDonePercent + "%"; color: root.contentForeground; font.family: root.contentFontFamily; font.pixelSize: Style.font.bodySmall }
               Rectangle { anchors.left: lifeLabel.right; anchors.right: lifePercent.left; anchors.leftMargin: Style.space(12); anchors.rightMargin: Style.space(12); anchors.verticalCenter: parent.verticalCenter; height: Style.space(6); radius: Style.cornerRadius > 0 ? height / 2 : 0; color: Qt.rgba(root.contentForeground.r, root.contentForeground.g, root.contentForeground.b, 0.12)
-                Rectangle { width: Math.round(parent.width * root.lifeDone); height: parent.height; radius: parent.radius; color: Style.selectedStateColor(root.contentForeground, Color.accent); Behavior on width { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } }
+                Rectangle { width: Math.round(parent.width * root.lifeDone); height: parent.height; radius: parent.radius; color: Style.selectedStateColor(root.contentForeground, Commons.Color.accent); Behavior on width { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } } }
               }
               TapHandler { onDoubleTapped: root.clearLife() }
               MouseArea { id: lifeMouse; anchors.fill: parent; hoverEnabled: true; acceptedButtons: Qt.NoButton; PanelToolTip { visible: lifeMouse.containsMouse; text: "Memento Mori"; fontFamily: root.contentFontFamily } }
@@ -636,7 +637,7 @@ Panel {
           Row {
             anchors.horizontalCenter: parent.horizontalCenter
             spacing: Style.space(6)
-            Button { iconText: "󰓦"; tooltipText: root.syncButtonTip; foreground: root.syncFailed ? Color.urgent : root.contentForeground; fontFamily: root.contentFontFamily; onClicked: root.runSync() }
+            Button { iconText: "󰓦"; tooltipText: root.syncButtonTip; foreground: root.syncFailed ? Commons.Color.urgent : root.contentForeground; fontFamily: root.contentFontFamily; onClicked: root.runSync() }
             Button { iconText: "󰐕"; tooltipText: "New event"; foreground: root.contentForeground; fontFamily: root.contentFontFamily; selected: root.editingNewEvent; onClicked: root.toggleNewEvent() }
             Button { iconText: "󰄳"; tooltipText: "New task [ ]"; foreground: root.contentForeground; fontFamily: root.contentFontFamily; selected: root.editingNewTask; onClicked: root.toggleNewTask() }
             Button { iconText: "󰒓"; tooltipText: "Settings"; foreground: root.contentForeground; fontFamily: root.contentFontFamily; selected: root.settingsVisible; onClicked: root.toggleSettings() }
@@ -704,7 +705,7 @@ Panel {
               wrapMode: Text.Wrap
               text: root.syncStale ? "⚠ " + root.syncLabel : "✓ " + root.syncLabel
               textFormat: Text.PlainText
-              color: root.syncStale ? Color.urgent : Qt.darker(root.contentForeground, 1.8)
+              color: root.syncStale ? Commons.Color.urgent : Qt.darker(root.contentForeground, 1.8)
               font.family: root.contentFontFamily
               font.pixelSize: Style.font.caption
               font.underline: root.syncFailed

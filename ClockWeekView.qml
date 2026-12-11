@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -107,13 +108,13 @@ Column {
         width: parent.width
         height: dayRow.implicitHeight + Style.space(14)
         radius: Style.cornerRadius + 2
-        color: isSelected ? Style.selectedFillFor(view.foreground, Color.accent)
+        color: isSelected ? Style.selectedFillFor(view.foreground, Commons.Color.accent)
           : isToday ? Qt.rgba(view.foreground.r, view.foreground.g, view.foreground.b, 0.07)
           : isWeekend ? Qt.rgba(view.foreground.r, view.foreground.g, view.foreground.b, 0.025)
           : Qt.rgba(view.foreground.r, view.foreground.g, view.foreground.b, 0.035)
         border.width: isSelected || isToday ? Style.spacing.hairline : 0
-        border.color: isSelected ? Style.selectedBorderFor(view.foreground, Color.accent) : Style.normalBorderFor(view.foreground, Color.accent)
-        Rectangle { visible: dayCard.isToday || dayCard.isSelected; anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter; width: Style.space(3); height: parent.height - Style.space(10); radius: 1; color: dayCard.isSelected ? Style.selectedStateColor(view.foreground, Color.accent) : Color.accent; opacity: dayCard.isSelected ? 1 : 0.9 }
+        border.color: isSelected ? Style.selectedBorderFor(view.foreground, Commons.Color.accent) : Style.normalBorderFor(view.foreground, Commons.Color.accent)
+        Rectangle { visible: dayCard.isToday || dayCard.isSelected; anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter; width: Style.space(3); height: parent.height - Style.space(10); radius: 1; color: dayCard.isSelected ? Style.selectedStateColor(view.foreground, Commons.Color.accent) : Commons.Color.accent; opacity: dayCard.isSelected ? 1 : 0.9 }
 
         Row {
           id: dayRow
@@ -126,9 +127,9 @@ Column {
             width: view.railWidth
             spacing: Style.space(1)
             anchors.verticalCenter: parent.verticalCenter
-            Text { text: Qt.formatDate(dayCard.keyDate, "ddd").toUpperCase(); color: dayCard.isToday ? Style.selectedStateColor(view.foreground, Color.accent) : dayCard.isWeekend ? Qt.darker(view.foreground, 1.55) : Qt.darker(view.foreground, 1.3); font.family: view.fontFamily; font.pixelSize: Style.font.caption; font.letterSpacing: 1; font.bold: dayCard.isToday || dayCard.isSelected }
-            Text { width: parent.width; elide: Text.ElideRight; text: Model.dayNum(dayCard.key) + " · " + Qt.formatDate(dayCard.keyDate, "MMM"); color: dayCard.isSelected ? Style.selectedStateColor(view.foreground, Color.accent) : view.foreground; font.family: view.fontFamily; font.pixelSize: dayCard.isToday ? view.dateFontToday : view.dateFontNormal; font.bold: dayCard.isToday || dayCard.isSelected }
-            Text { text: dayCard.isToday ? "Today" : Model.relativeDayLabel(dayCard.key, view.todayKey); color: dayCard.isToday ? Color.accent : Qt.darker(view.foreground, 1.7); font.family: view.fontFamily; font.pixelSize: Style.font.caption - 1; font.italic: true; visible: text !== "" }
+            Text { text: Qt.formatDate(dayCard.keyDate, "ddd").toUpperCase(); color: dayCard.isToday ? Style.selectedStateColor(view.foreground, Commons.Color.accent) : dayCard.isWeekend ? Qt.darker(view.foreground, 1.55) : Qt.darker(view.foreground, 1.3); font.family: view.fontFamily; font.pixelSize: Style.font.caption; font.letterSpacing: 1; font.bold: dayCard.isToday || dayCard.isSelected }
+            Text { width: parent.width; elide: Text.ElideRight; text: Model.dayNum(dayCard.key) + " · " + Qt.formatDate(dayCard.keyDate, "MMM"); color: dayCard.isSelected ? Style.selectedStateColor(view.foreground, Commons.Color.accent) : view.foreground; font.family: view.fontFamily; font.pixelSize: dayCard.isToday ? view.dateFontToday : view.dateFontNormal; font.bold: dayCard.isToday || dayCard.isSelected }
+            Text { text: dayCard.isToday ? "Today" : Model.relativeDayLabel(dayCard.key, view.todayKey); color: dayCard.isToday ? Commons.Color.accent : Qt.darker(view.foreground, 1.7); font.family: view.fontFamily; font.pixelSize: Style.font.caption - 1; font.italic: true; visible: text !== "" }
           }
 
           Rectangle { width: Style.spacing.hairline; height: dayRow.height; color: Qt.rgba(view.foreground.r, view.foreground.g, view.foreground.b, 0.10); anchors.verticalCenter: parent.verticalCenter }

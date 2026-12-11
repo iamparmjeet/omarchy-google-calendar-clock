@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // MONTH / WEEK / UPCOMING / TASKS pill switcher. Pure viewMode in, modeChosen
@@ -45,15 +46,15 @@ Item {
         width: tabLabel.implicitWidth + Style.space(20)
         height: tabLabel.implicitHeight + Style.space(10)
         radius: Style.cornerRadius
-        color: active ? Style.selectedFillFor(pills.foreground, Color.accent) : hot ? Style.hoverFillFor(pills.foreground, Color.accent) : "transparent"
+        color: active ? Style.selectedFillFor(pills.foreground, Commons.Color.accent) : hot ? Style.hoverFillFor(pills.foreground, Commons.Color.accent) : "transparent"
         border.width: active ? Style.spacing.hairline : 0
-        border.color: Style.selectedBorderFor(pills.foreground, Color.accent)
+        border.color: Style.selectedBorderFor(pills.foreground, Commons.Color.accent)
         Behavior on color { ColorAnimation { duration: 100 } }
         Text {
           id: tabLabel
           anchors.centerIn: parent
           text: viewTab.modelData.label
-          color: viewTab.active ? Style.selectedStateColor(pills.foreground, Color.accent) : Qt.darker(pills.foreground, 1.5)
+          color: viewTab.active ? Style.selectedStateColor(pills.foreground, Commons.Color.accent) : Qt.darker(pills.foreground, 1.5)
           font.family: pills.fontFamily
           font.pixelSize: Style.font.caption
           font.letterSpacing: 1
